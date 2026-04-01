@@ -277,9 +277,10 @@ export function BuildTab() {
                   id="new-fuvi-playlist"
                   value={form.newPlaylistName}
                   onChange={(event) => {
+                    const nextName = event.currentTarget.value;
                     setForm((current) => ({
                       ...current,
-                      newPlaylistName: event.currentTarget.value,
+                      newPlaylistName: nextName,
                     }));
                     setPending(null);
                   }}

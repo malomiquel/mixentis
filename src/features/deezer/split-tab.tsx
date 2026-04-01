@@ -199,9 +199,10 @@ export function SplitTab() {
                 id="split-prefix"
                 value={form.prefix}
                 onChange={(event) => {
+                  const nextPrefix = event.currentTarget.value;
                   setForm((current) => ({
                     ...current,
-                    prefix: event.currentTarget.value,
+                    prefix: nextPrefix,
                   }));
                   setPending(null);
                 }}
