@@ -106,7 +106,20 @@ export type QuotaSummary = {
   message: string;
 };
 
-export type CookieProvider = "deezer" | "fuvi";
+export type SoundcloudStatus = {
+  connected: boolean;
+  display_name: string | null;
+};
+
+export type DeezerArlStatus = {
+  exists: boolean;
+  valid: boolean;
+  user_name: string | null;
+  is_free_account: boolean | null;
+  error: string | null;
+};
+
+export type CookieProvider = "fuvi" | "soundcloud";
 
 export type CookieStatus = {
   provider: CookieProvider;
@@ -123,8 +136,8 @@ export type CookieStatus = {
 };
 
 export type CookiesStatus = {
-  deezer: CookieStatus;
   fuvi: CookieStatus;
+  soundcloud: CookieStatus;
 };
 
 export type DownloadsDirectory = {
@@ -184,6 +197,36 @@ function toSafeInt(value: unknown): number {
     return Number.isFinite(parsed) ? parsed : 0;
   }
   return 0;
+}
+
+export async function saveDeezerArl(arl: string): Promise<DeezerArlStatus> {
+  return invokeT<DeezerArlStatus>("save_deezer_arl", { arl });
+}
+
+export async function getDeezerArlStatus(): Promise<DeezerArlStatus> {
+  return invokeT<DeezerArlStatus>("get_deezer_arl_status");
+}
+
+export async function deleteDeezerArl(): Promise<void> {
+  return invokeT<void>("delete_deezer_arl");
+}
+
+export async function getSoundcloudStatus(): Promise<SoundcloudStatus> {
+  const payload = await invokeT<{ status: SoundcloudStatus }>("get_soundcloud_status");
+  return payload.status;
+}
+
+export async function getSoundcloudPlaylists(): Promise<Playlist[]> {
+  const payload = await invokeT<PlaylistsResponse>("get_soundcloud_playlists");
+  return Array.isArray(payload.playlists) ? payload.playlists : [];
+}
+
+export async function soundcloudDisconnect(): Promise<void> {
+  await invokeT<void>("soundcloud_disconnect");
+}
+
+export async function disconnectProvider(provider: CookieProvider): Promise<void> {
+  await invokeT<void>("disconnect_provider", { provider });
 }
 
 export async function getDeezerPlaylists(): Promise<Playlist[]> {
